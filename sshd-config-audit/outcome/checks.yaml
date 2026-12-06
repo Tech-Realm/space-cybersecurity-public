@@ -1,0 +1,9 @@
+checks:
+  - name: hardened-clean
+    run: "python3 code/sshd_audit.py outcome/fixtures/hardened_sshd_config"
+    expect_stdout: "findings=0"
+  - name: weak-flagged
+    run: "python3 code/sshd_audit.py outcome/fixtures/weak_sshd_config; test $? -eq 1"
+    expect_regex: "findings=7[\\s\\S]*permitrootlogin=yes[\\s\\S]*ciphers has weak: aes128-cbc[\\s\\S]*Match User deploy"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

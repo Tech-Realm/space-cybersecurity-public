@@ -1,0 +1,3 @@
+demolib==1.2.0
+safepkg==3.0.1
+other-lib==0.9

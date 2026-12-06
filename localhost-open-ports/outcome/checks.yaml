@@ -1,0 +1,12 @@
+checks:
+  - name: selftest-detects-listener
+    run: "python3 code/ports.py --selftest"
+    expect_regex: "selftest port found"
+  - name: refuses-remote-host
+    run: "python3 code/ports.py --host 192.0.2.1 2>&1; true"
+    expect_regex: "refused: loopback only"
+  - name: live-scan-runs
+    run: "python3 code/ports.py --range 1-200"
+    expect_regex: "listening=\\d+ unexpected=\\d+"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

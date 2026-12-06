@@ -1,0 +1,9 @@
+checks:
+  - name: nist-passes
+    run: "python3 code/policy_check.py outcome/fixtures/nist.json"
+    expect_stdout: "gaps=0"
+  - name: legacy-gaps
+    run: "python3 code/policy_check.py outcome/fixtures/legacy.json; test $? -eq 1"
+    expect_regex: "^gaps=5"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

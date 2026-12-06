@@ -1,0 +1,31 @@
+name: macos-hardening-readonly
+version: 1.0.0
+category: cybersecurity
+summary: "Report this Mac's core security settings (FileVault, firewall, Gatekeeper, SIP, auto-updates) read-only"
+needs: {env: [], tools: [python3, fdesetup, spctl, csrutil]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: macos-hardening-audit
+outcome: "A one-screen read-only status of our own Mac's FileVault, application firewall, Gatekeeper, System Integrity Protection and automatic security updates, with the fix for anything off."
+inputs: "none (reads this Mac's settings); fixture outputs for testing the parser"
+tools: [python3, fdesetup, spctl, csrutil]
+compute: own
+domain_knowledge: "macOS built-in tools: fdesetup status, socketfilterfw --getglobalstate, spctl --status, csrutil status, softwareupdate prefs. CIS Apple macOS benchmark."
+verification: L2
+evidence: "outcome/results.json (run r_d74015e1e3, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.22s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 13+ (live run); parser runs anywhere"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/mac_audit.py"
+    needs: {tools: [python3], env: []}
+    note: "read-only, our own machine only"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

@@ -1,0 +1,36 @@
+name: dependency-advisory-match
+version: 1.0.0
+category: cybersecurity
+summary: "Match a project's pinned Python dependencies against an offline OSV advisory export and list the vulnerable ones"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: dependency-vulnerability-inventory
+outcome: "A list of our pinned packages that fall in an advisory's affected range, with the advisory id and the first fixed version, computed offline."
+inputs: "requirements.txt (pinned ==) + OSV JSON advisories (downloaded separately, e.g. the PyPI zip from osv.dev)"
+tools: [python3]
+compute: own
+domain_knowledge: "OSV schema: affected[].package{ecosystem,name}, ranges[].events introduced/fixed (ECOSYSTEM type)."
+verification: L2
+evidence: "outcome/results.json (run r_3099135e60, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.04s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/osv_match.py requirements.txt advisories/"
+    needs: {tools: [python3], env: []}
+    note: "offline match"
+  - id: pip-audit
+    cost: free
+    run: "pip-audit -r requirements.txt"
+    needs: {tools: [pip-audit], env: []}
+    note: "online OSV/PyPI lookup if pip-audit is installed"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

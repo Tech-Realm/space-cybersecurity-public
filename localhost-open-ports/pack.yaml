@@ -1,0 +1,36 @@
+name: localhost-open-ports
+version: 1.0.0
+category: cybersecurity
+summary: "List which TCP ports are listening on this machine's loopback and flag ones not on an allow-list"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: local-open-ports-audit
+outcome: "A list of listening TCP ports on 127.0.0.1 (connect test, loopback only) compared with an allow-list, so unexpected local services are noticed."
+inputs: "port range, allow-list of expected ports"
+tools: [python3]
+compute: own
+domain_knowledge: "A TCP connect() that succeeds means a listener; loopback-only scanning touches nothing outside this machine. `lsof -iTCP -sTCP:LISTEN -nP` gives the owning process."
+verification: L2
+evidence: "outcome/results.json (run r_2f1b8007c6, route local-python, 2026-12-04; 3 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.21s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/ports.py --range 1-10000 --allow 22"
+    needs: {tools: [python3], env: []}
+    note: "read-only, our own machine only"
+  - id: lsof
+    cost: free
+    run: "lsof -nP -iTCP -sTCP:LISTEN"
+    needs: {tools: [lsof], env: []}
+    note: "shows owning process; read-only"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

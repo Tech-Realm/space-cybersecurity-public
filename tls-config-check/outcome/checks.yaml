@@ -1,0 +1,9 @@
+checks:
+  - name: selftest-local-server
+    run: "python3 code/tls_check.py --selftest"
+    expect_regex: "protocol=TLSv1\\.3 .*days_left=(29|30) self_signed=yes"
+  - name: refuses-third-party
+    run: "python3 code/tls_check.py example.com:443 2>&1; true"
+    expect_regex: "refused: loopback only"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

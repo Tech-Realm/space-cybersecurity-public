@@ -1,0 +1,1 @@
+{"min_length": 15, "max_length": 128, "composition_rules": false, "rotation_days": 0, "breach_screening": true, "lockout_attempts": 10, "mfa": true}

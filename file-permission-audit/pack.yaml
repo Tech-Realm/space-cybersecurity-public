@@ -1,0 +1,31 @@
+name: file-permission-audit
+version: 1.0.0
+category: cybersecurity
+summary: "Find world-writable files and readable private keys/secrets files under a directory we own"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: file-permission-audit
+outcome: "A list of risky permissions under a path: world-writable files/dirs (without sticky bit), private-key and .env style files readable by group/others, executable config files."
+inputs: "a directory we own (home, project, server app dir)"
+tools: [python3]
+compute: own
+domain_knowledge: "Unix mode bits; SSH requires private keys to be 0600; secrets files should not be group/other readable."
+verification: L2
+evidence: "outcome/results.json (run r_9eed832726, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.06s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/perm_audit.py ~/projects"
+    needs: {tools: [python3], env: []}
+    note: "read-only, our own machine only"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

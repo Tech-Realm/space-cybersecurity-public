@@ -1,0 +1,9 @@
+id: cybersecurity-public
+title: "Cybersecurity (defensive, own machines) (public packs)"
+category: self-hosting-infra
+category_title: "Self-hosting & infra"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the cybersecurity space: 7 complete public packs."
+license: MIT
+env: []

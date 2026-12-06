@@ -1,0 +1,6 @@
+checks:
+  - name: one-vulnerable
+    run: "python3 code/osv_match.py outcome/fixtures/requirements.txt outcome/fixtures/advisories | tr '\\n' ';'"
+    expect_stdout: "VULNERABLE demolib==1.2.0 EXAMPLE-0001 fixed in 1.2.5;vulnerable=1;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

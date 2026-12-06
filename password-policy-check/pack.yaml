@@ -1,0 +1,31 @@
+name: password-policy-check
+version: 1.0.0
+category: cybersecurity
+summary: "Check a password policy config against NIST SP 800-63B and get the gaps listed"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: password-policy-audit
+outcome: "A gap list for our password policy (min length, max length, composition rules, forced rotation, breached-list screening, lockout/throttling, MFA) versus NIST SP 800-63B."
+inputs: "policy as JSON (min_length, max_length, composition_rules, rotation_days, breach_screening, lockout_attempts, mfa)"
+tools: [python3]
+compute: own
+domain_knowledge: "NIST SP 800-63B: >= 8 chars (15 recommended for single-factor), allow >= 64, no composition rules, no periodic rotation, screen against breached lists, rate-limit attempts."
+verification: L2
+evidence: "outcome/results.json (run r_84adf25170, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.08s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/policy_check.py policy.json"
+    needs: {tools: [python3], env: []}
+    note: "read-only, our own machine only"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

@@ -1,0 +1,1 @@
+{"id": "EXAMPLE-0002", "summary": "synthetic advisory", "affected": [{"package": {"ecosystem": "PyPI", "name": "safepkg"}, "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "2.0"}]}]}]}

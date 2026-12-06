@@ -1,0 +1,9 @@
+checks:
+  - name: parse-fixture
+    run: "python3 code/mac_audit.py --fixture outcome/fixtures/outputs.json"
+    expect_regex: "filevault +ON[\\s\\S]*firewall +OFF[\\s\\S]*off=1"
+  - name: live-readonly-run
+    run: "uname -s | grep -q Darwin || { echo off=skip; exit 0; }; python3 code/mac_audit.py"
+    expect_regex: "off=(\\d+|skip)"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

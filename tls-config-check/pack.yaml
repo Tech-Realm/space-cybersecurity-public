@@ -1,0 +1,31 @@
+name: tls-config-check
+version: 1.0.0
+category: cybersecurity
+summary: "Check our own TLS server's protocol, cipher and certificate expiry and get a pass/fail report"
+needs: {env: [], tools: [python3, openssl]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: tls-config-audit
+outcome: "A report for a TLS endpoint we run (default: a local test server): negotiated protocol (>= TLS 1.2), cipher, certificate subject/issuer, days to expiry, self-signed flag, legacy TLS 1.0/1.1 refused."
+inputs: "host:port of our own server (loopback by default); --selftest builds a throwaway local server"
+tools: [python3, openssl]
+compute: own
+domain_knowledge: "Mozilla server-side TLS guidance: TLS 1.2+ only, AEAD ciphers, renew certs well before expiry."
+verification: L2
+evidence: "outcome/results.json (run r_0f89f29a78, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.28s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/tls_check.py 127.0.0.1:8443"
+    needs: {tools: [python3, openssl], env: []}
+    note: "read-only, our own machine only"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

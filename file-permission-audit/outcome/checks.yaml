@@ -1,0 +1,6 @@
+checks:
+  - name: selftest-finds-3
+    run: "python3 code/perm_audit.py --selftest"
+    expect_regex: "WORLD-WRITABLE +0o777 open\\.sh[\\s\\S]*issues=3"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."
