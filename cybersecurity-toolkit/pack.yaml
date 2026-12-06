@@ -1,0 +1,44 @@
+name: cybersecurity-toolkit
+version: 1.0.0
+category: self-hosting-infra
+summary: "6 small cybersecurity (defensive, own machines) tools in one pack, each with its own spec, fixture and check: file-permission-audit, localhost-open-ports, macos-hardening-readonly, password-policy-check, sshd-config-audit, tls-config-check."
+featured: false
+tier: useful
+saves: "Looking for and vetting 6 separate small packs: one install, one set of checks."
+insight: "Each tool is small on its own; together, with fixtures and checks, they cover the routine cybersecurity (defensive, own machines) jobs an agent otherwise rewrites each time."
+needs:
+  env: []
+  tools: ["csrutil", "fdesetup", "openssl", "python3", "spctl"]
+tested_with: ["claude-fable-5-2"]
+license: MIT
+rights: "Our own spec and code (TechRealm), MIT."
+status: tested
+proven: true
+public_candidate: true
+keys_required: none
+routes:
+  - id: local
+    cost: free
+    needs: {env: [], tools: ["csrutil", "fdesetup", "openssl", "python3", "spctl"]}
+    description: "Runs on your own machine with the tools listed"
+    note: "cost: USD 0"
+level: L0
+outcome_id: "cybersecurity-toolkit"
+outcome: "Any of 6 cybersecurity (defensive, own machines) jobs done by a checked tool, see spec/SPEC.md for the list."
+inputs: "see spec/SPEC.md Steps"
+tools: "csrutil, fdesetup, openssl, python3, spctl"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+evidence: "examples/ + outcome/EVIDENCE.md"
+compatibility: "macOS and Linux; Python 3.9+"
+paid_required: false
+own_route: local
+authored_by: agent:packs
+permissions:
+  network: "none"
+  paths: "the files you pass and each tool's own output folder"
+  keys: "none"
+  side_effects: "none"
+rubric:
+  - "Each tool's result is correct on a file of your own."
+replaces: ["cybersecurity-public/file-permission-audit", "cybersecurity-public/localhost-open-ports", "cybersecurity-public/macos-hardening-readonly", "cybersecurity-public/password-policy-check", "cybersecurity-public/sshd-config-audit", "cybersecurity-public/tls-config-check"]

@@ -10,12 +10,12 @@
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
 | [dependency-advisory-match](dependency-advisory-match/) | 1.0.0 | Match a project's pinned Python dependencies against an offline OSV advisory export and list the vulnerable ones | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
-| [file-permission-audit](file-permission-audit/) | 1.0.0 | Find world-writable files and readable private keys/secrets files under a directory we own | - | L2 test-verified · 1/1 via local-python · reliability 9/9 |
-| [localhost-open-ports](localhost-open-ports/) | 1.0.0 | List which TCP ports are listening on this machine's loopback and flag ones not on an allow-list | - | L2 test-verified · 3/3 via local-python · reliability 10/10 |
-| [macos-hardening-readonly](macos-hardening-readonly/) | 1.0.0 | Report this Mac's core security settings (FileVault, firewall, Gatekeeper, SIP, auto-updates) read-only | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
-| [password-policy-check](password-policy-check/) | 1.0.0 | Check a password policy config against NIST SP 800-63B and get the gaps listed | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
-| [sshd-config-audit](sshd-config-audit/) | 1.0.0 | Audit an sshd_config for weak settings and get a pass/warn list with the fix for each | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
-| [tls-config-check](tls-config-check/) | 1.0.0 | Check our own TLS server's protocol, cipher and certificate expiry and get a pass/fail report | - | L2 test-verified · 2/2 via local-python · reliability 9/9 |
+
+### self-hosting-infra
+
+| Pack | Version | Summary | Keys (env names) | Checks |
+|---|---|---|---|---|
+| [cybersecurity-toolkit](cybersecurity-toolkit/) | 1.0.0 | 6 small cybersecurity (defensive, own machines) tools in one pack, each with its own spec, fixture and check: file-permission-audit, localhost-open-ports, macos-hardening-readonly, password-policy-check, sshd-config-audit, tls-config-check. | - | L1 executed · 12/12 via local · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

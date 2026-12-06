@@ -1,0 +1,15 @@
+checks:
+  - {"name": "file-permission-audit.selftest-finds-3", "run": "cd tools/file-permission-audit && { python3 code/perm_audit.py --selftest ; }", "expect_regex": "WORLD-WRITABLE +0o777 open\\.sh[\\s\\S]*issues=3"}
+  - {"name": "localhost-open-ports.selftest-detects-listener", "run": "cd tools/localhost-open-ports && { python3 code/ports.py --selftest ; }", "expect_regex": "selftest port found"}
+  - {"name": "localhost-open-ports.refuses-remote-host", "run": "cd tools/localhost-open-ports && { python3 code/ports.py --host 192.0.2.1 2>&1; true ; }", "expect_regex": "refused: loopback only"}
+  - {"name": "localhost-open-ports.live-scan-runs", "run": "cd tools/localhost-open-ports && { python3 code/ports.py --range 1-200 ; }", "expect_regex": "listening=\\d+ unexpected=\\d+"}
+  - {"name": "macos-hardening-readonly.parse-fixture", "run": "cd tools/macos-hardening-readonly && { python3 code/mac_audit.py --fixture outcome/fixtures/outputs.json ; }", "expect_regex": "filevault +ON[\\s\\S]*firewall +OFF[\\s\\S]*off=1"}
+  - {"name": "macos-hardening-readonly.live-readonly-run", "run": "cd tools/macos-hardening-readonly && { uname -s | grep -q Darwin || { echo off=skip; exit 0; }; python3 code/mac_audit.py ; }", "expect_regex": "off=(\\d+|skip)"}
+  - {"name": "password-policy-check.nist-passes", "run": "cd tools/password-policy-check && { python3 code/policy_check.py outcome/fixtures/nist.json ; }", "expect_stdout": "gaps=0"}
+  - {"name": "password-policy-check.legacy-gaps", "run": "cd tools/password-policy-check && { python3 code/policy_check.py outcome/fixtures/legacy.json; test $? -eq 1 ; }", "expect_regex": "^gaps=5"}
+  - {"name": "sshd-config-audit.hardened-clean", "run": "cd tools/sshd-config-audit && { python3 code/sshd_audit.py outcome/fixtures/hardened_sshd_config ; }", "expect_stdout": "findings=0"}
+  - {"name": "sshd-config-audit.weak-flagged", "run": "cd tools/sshd-config-audit && { python3 code/sshd_audit.py outcome/fixtures/weak_sshd_config; test $? -eq 1 ; }", "expect_regex": "findings=7[\\s\\S]*permitrootlogin=yes[\\s\\S]*ciphers has weak: aes128-cbc[\\s\\S]*Match User deploy"}
+  - {"name": "tls-config-check.selftest-local-server", "run": "cd tools/tls-config-check && { python3 code/tls_check.py --selftest ; }", "expect_regex": "protocol=TLSv1\\.3 .*days_left=(29|30) self_signed=yes"}
+  - {"name": "tls-config-check.refuses-third-party", "run": "cd tools/tls-config-check && { python3 code/tls_check.py example.com:443 2>&1; true ; }", "expect_regex": "refused: loopback only"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
